@@ -29,13 +29,13 @@ source scripts/android-env.sh
 ./gradlew :tool:check :tool:assembleDebug
 ```
 
-The SDK submodule is pinned to official release **v0.2.10**, commit `7f95f38b2b5c59f67ea11e921ab6195243907c6d`. SDK sources are unmodified. Root `gradle.properties` declares `sdkVersion=0.2.10`; Light uses that value to select its server builder image. The local dependency catalog matches the pinned SDK.
+The SDK submodule is pinned to official release **v0.2.14**, commit `c7ba06f0f8017041fa3dd5c54410a32d36e59c62`. SDK sources are unmodified. Root `gradle.properties` declares `sdkVersion=0.2.14`; Light uses that value to select its server builder image. The local dependency catalog matches the pinned SDK. Tool ID is `com.faithinthelord.bible` (owned namespace; `com.lightphone.*` is reserved for Light).
 
 ## Test and install
 
 ```bash
 ./gradlew :tool:installDebug
-adb shell am start -n com.lightphone.bible/com.thelightphone.sdk.LightActivity
+adb shell am start -n com.faithinthelord.bible/com.thelightphone.sdk.LightActivity
 ./scripts/smoke-test-emulator.sh
 ```
 
@@ -50,8 +50,6 @@ The committed `tool/lighttool.toml` targets `com.lightos`, as required on a real
 ```
 
 This extracts only `tool/` files using Light's official builder code, overlays them on a clean copy of the pinned SDK, and builds an unsigned, optimized ARM64 release. It checks that the tool does not depend on this repository's custom root build wiring. Results are written to `build/submission-check/`. Light's server build and review are still required.
-
-The 1.0.2 candidate retains the existing package `com.lightphone.bible`. SDK 0.2.10 documents `com.lightphone.*` as reserved for Light, so acceptance of this existing listing requires an exception or confirmation from Light. Passing local builds does not establish that exception; see [submission status](SUBMISSION.md).
 
 See [SUBMISSION.md](SUBMISSION.md), [listing copy](docs/STORE_LISTING.md), [test checklist](docs/TEST_CHECKLIST.md), and [SDK review](docs/SDK_REVIEW.md).
 

@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck source=/dev/null
 source "$ROOT/scripts/android-env.sh"
 
-PACKAGE="com.lightphone.bible"
+PACKAGE="com.faithinthelord.bible"
 ACTIVITY="com.thelightphone.sdk.LightActivity"
 SERIAL="${ANDROID_SERIAL:-}"
 while [[ $# -gt 0 ]]; do

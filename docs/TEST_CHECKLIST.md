@@ -2,16 +2,17 @@
 
 Record actual results in SUBMISSION.md. An unchecked item is not a passed test.
 
-## Current candidate — 1.0.2 / SDK 0.2.10
+## Current candidate — 1.0.0 / SDK 0.2.14 / `com.faithinthelord.bible`
 
-- Local tests, lint, debug build, and extracted-source ARM64 release: pending.
+- Local unit tests (38 debug + 38 release), lint, dependency validation, and debug APK: **passed** (Dec 4, 2026, America/Chicago). APK identity `com.faithinthelord.bible` / 1.0.0 / code 1 / SDK 0.2.14.
+- Extracted-source ARM64 release (`verify-submission.sh`): pending.
 - GitHub CI for the final candidate commit: pending.
-- Device/emulator runtime and upgrade checks: not performed for this candidate.
-- Existing `com.lightphone.bible` package exception from Light: pending. Local compilation does not establish server acceptance of the reserved ID.
+- Device/emulator runtime checks: not performed for this candidate.
+- New Tool ID registration on Light Dashboard (`com.faithinthelord.bible`): pending after merge/submit. Old reserved ID `com.lightphone.bible` is retired.
 
-## Historical results — 1.0.0 / SDK 0.2.0, October 17, 2026
+## Historical results — old package `com.lightphone.bible` / SDK 0.2.0, October 17, 2026
 
-These results do not validate the current SDK upgrade.
+These results do not validate the current package ID or SDK upgrade.
 
 - All 38 unit tests passed in each debug/release variant. Lint has zero errors and one SDK-generated launcher-icon warning. Local extraction/optimized release and Linux CI passed; see [build evidence](review-evidence/release-build.json).
 - Complete downloads and SQLite integrity were checked on the isolated Android 14 ARM64 emulator: both translations, every expected chapter, all BSB mappings, and both dictionaries. [Counts and migration evidence](review-evidence/device-data-check.json).
@@ -26,8 +27,8 @@ These results do not validate the current SDK upgrade.
 - Android lint and debug APK assembly.
 - Source extraction using the official SDK builder.
 - Optimized unsigned ARM64 release built from the extracted source against the unmodified pinned SDK.
-- Root `sdkVersion`, vendored SDK version, and local dependency catalog agree on SDK 0.2.10.
-- Release manifest: `com.lightphone.bible`, version 1.0.2/code 3, production server `com.lightos`, SDK 0.2.10, system-managed orientation, non-debuggable.
+- Root `sdkVersion`, vendored SDK version, and local dependency catalog agree on SDK 0.2.14.
+- Release manifest: `com.faithinthelord.bible`, version 1.0.0/code 1, production server `com.lightos`, SDK 0.2.14, system-managed orientation, non-debuggable. No reserved-namespace warning.
 - Bundled Strong's entries and provenance checksums; plan day counts and complete chapter coverage.
 
 ## Device/emulator
@@ -47,6 +48,6 @@ These results do not validate the current SDK upgrade.
 8. Relaunch without network: reading, search, saved items, plans, and downloaded word study work.
 9. Verify all screens in LightOS light and dark themes, keyboard entry/back navigation, physical back/home behavior, and phone sleep/resume.
 10. Install the optimized release on a Light Phone III after local/emulator checks. Confirm process recreation, download recovery, and no crash logs.
-11. Install Light's signed 1.0.2 as an update over the earlier signed Bible version; confirm bookmarks, notes, highlights, reading position, downloads, and plan progress survive. Do not substitute an uninstall/reinstall for this check.
+11. Because the Tool ID changed, treat this as a clean install of `com.faithinthelord.bible`. Uninstall any old `com.lightphone.bible` package first; do not expect in-place data migration across package IDs.
 
 Use actual screenshots of the validated app for the listing. Light requires at least one image. Never substitute a mockup for test evidence.
