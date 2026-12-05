@@ -2,7 +2,7 @@
 
 **Name:** Bible
 
-**Package:** `com.lightphone.bible`
+**Package:** `com.faithinthelord.bible`
 
 **Repository:** https://github.com/faithintheLord/lightphone-bible
 
@@ -20,8 +20,8 @@ No accounts, advertising, analytics, or social features. Initial Scripture and w
 
 **Support URL:** https://github.com/faithintheLord/lightphone-bible/issues
 
-**1.0.2 release notes:** Updated to Light SDK 0.2.10, including its external Light keyboard support and embedded keyboard fallback. Settings is now at the bottom left and Search at the bottom right of Home. Search opens directly to text entry, and the duplicate Search and Settings list actions have been removed.
+**1.0.0 release notes:** New Tool ID `com.faithinthelord.bible` (replaces reserved `com.lightphone.bible`) and Light SDK 0.2.14. First Dashboard registration under the owned package. BSB and WEB reading, translation comparison, adjustable text, bookmarks, highlights, notes, offline search, reading plans, and BSB Strong's word study. Home places Settings bottom-left and Search bottom-right; Search opens directly to text entry.
 
-**Historical 1.0.0 release notes:** First release candidate for Light Phone III: BSB and WEB reading, translation comparison, adjustable text, bookmarks, highlights, notes, offline search, reading plans, and BSB Strong's word study. Built against Light SDK 0.2.0.
+**Historical notes:** Earlier builds used reserved package `com.lightphone.bible` against SDK 0.2.0–0.2.10. Those installs are a different Android package and do not update in place.
 
 **Screenshots:** Use actual app screenshots from `docs/screenshots/`. At least one screenshot is required by Light. Only advertise screenshots from a verified build.
