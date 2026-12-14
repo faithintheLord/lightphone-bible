@@ -79,7 +79,7 @@ PY
 fi
 ./gradlew "${GRADLE_ARGS[@]}"
 
-if ! LAUNCH_OUTPUT="$("${ADB[@]}" shell am start -W -n com.lightphone.bible/com.thelightphone.sdk.LightActivity 2>&1)"; then
+if ! LAUNCH_OUTPUT="$("${ADB[@]}" shell am start -W -n com.faithinthelord.bible/com.thelightphone.sdk.LightActivity 2>&1)"; then
   echo "$LAUNCH_OUTPUT" >&2
   exit 1
 fi

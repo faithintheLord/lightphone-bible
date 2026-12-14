@@ -8,7 +8,7 @@ plugins {
     alias(libs.plugins.ksp) apply false
 }
 
-group = "com.lightphone"
+group = "com.faithinthelord"
 
 ext["compileSdk"] = 36
 ext["minSdk"] = 34
